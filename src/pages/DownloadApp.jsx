@@ -78,11 +78,14 @@ export default function DownloadApp() {
   }, []);
 
   const handleDownloadApk = async () => {
+    // Try APK URL from function first
     if (apkInfo?.downloadUrl) {
       window.open(apkInfo.downloadUrl, '_blank');
-    } else {
-      toast.info('APK download link is not set up yet. Please use the PWA install method or contact Prince for the APK file.');
+      return;
     }
+    // Fallback: direct download from GitHub releases or known URL
+    const fallbackUrl = 'https://github.com/Sphile2012/math-mastery-hub-copy/releases/latest/download/MathTutor.apk';
+    window.open(fallbackUrl, '_blank');
   };
 
   return (
