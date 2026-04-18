@@ -42,10 +42,6 @@ Deno.serve(async (req) => {
 
     const appOrigin = (Deno.env.get('APP_ORIGIN') || 'https://princemath.co.za').replace(/\/$/, '');
 
-    // Get notify_url from env or build from app origin
-    const notifyUrl = Deno.env.get('PAYFAST_NOTIFY_URL') || 
-      `https://api.base44.com/api/apps/${Deno.env.get('BASE44_APP_ID')}/functions/payfastWebhook`;
-
     const nameParts = (user.full_name || 'Student User').trim().split(' ');
     const nameFirst = nameParts[0] || 'Student';
     const nameLast = nameParts.slice(1).join(' ') || 'User';
@@ -55,13 +51,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
-    // IMPORTANT: Field order matters for PayFast signature
     const paymentData: Record<string, string> = {
       merchant_id: merchantId,
       merchant_key: merchantKey,
       return_url: `${appOrigin}/PaymentSuccess`,
       cancel_url: `${appOrigin}/Pricing`,
-      notify_url: notifyUrl,
+      notify_url: 'https://api.base44.com/api/apps/69a62a55c5790865c002d8ea/functions/payfastWebhook',
       name_first: nameFirst,
       name_last: nameLast,
       email_address: user.email,
@@ -81,9 +76,6 @@ Deno.serve(async (req) => {
 
     const signatureString = buildSignatureString(paymentData, passphrase);
     const signature = createHash('md5').update(signatureString).digest('hex');
-
-    console.log('Signature string:', signatureString);
-    console.log('Signature:', signature);
 
     return Response.json({
       paymentUrl,
