@@ -27,20 +27,16 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID');
-    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY');
+    // Credentials - set in Secrets or fallback to defaults
+    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
+    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
     const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || '';
-
-    if (!merchantId || !merchantKey) {
-      return Response.json({ error: 'PayFast credentials not configured' }, { status: 500 });
-    }
-
     const isSandbox = Deno.env.get('PAYFAST_SANDBOX') === 'true';
+    const appOrigin = (Deno.env.get('APP_ORIGIN') || 'https://princemath.co.za').replace(/\/$/, '');
+
     const paymentUrl = isSandbox
       ? 'https://sandbox.payfast.co.za/eng/process'
       : 'https://www.payfast.co.za/eng/process';
-
-    const appOrigin = (Deno.env.get('APP_ORIGIN') || 'https://princemath.co.za').replace(/\/$/, '');
 
     const nameParts = (user.full_name || 'Student User').trim().split(' ');
     const nameFirst = nameParts[0] || 'Student';

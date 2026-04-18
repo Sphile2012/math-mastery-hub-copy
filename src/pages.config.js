@@ -55,13 +55,13 @@ import DownloadApp from './pages/DownloadApp';
 import Favorites from './pages/Favorites';
 import Home from './pages/Home';
 import Messages from './pages/Messages';
+import OTPVerify from './pages/OTPVerify';
 import PaymentSuccess from './pages/PaymentSuccess';
 import Pricing from './pages/Pricing';
-import VideoPlayer from './pages/VideoPlayer';
 import Profile from './pages/Profile';
 import Register from './pages/Register';
-import OTPVerify from './pages/OTPVerify';
 import StudentDashboard from './pages/StudentDashboard';
+import VideoPlayer from './pages/VideoPlayer';
 import __Layout from './Layout.jsx';
 
 
@@ -74,13 +74,13 @@ export const PAGES = {
     "Favorites": Favorites,
     "Home": Home,
     "Messages": Messages,
+    "OTPVerify": OTPVerify,
     "PaymentSuccess": PaymentSuccess,
     "Pricing": Pricing,
-    "VideoPlayer": VideoPlayer,
     "Profile": Profile,
     "Register": Register,
-    "OTPVerify": OTPVerify,
     "StudentDashboard": StudentDashboard,
+    "VideoPlayer": VideoPlayer,
 }
 
 export const pagesConfig = {
