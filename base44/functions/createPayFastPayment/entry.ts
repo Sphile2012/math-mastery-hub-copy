@@ -27,7 +27,6 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    // Credentials - set in Secrets or fallback to defaults
     const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
     const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
     const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || '';
@@ -38,15 +37,16 @@ Deno.serve(async (req) => {
       ? 'https://sandbox.payfast.co.za/eng/process'
       : 'https://www.payfast.co.za/eng/process';
 
-    const nameParts = (user.full_name || 'Student User').trim().split(' ');
-    const nameFirst = nameParts[0] || 'Student';
-    const nameLast = nameParts.slice(1).join(' ') || 'User';
+    const nameParts = (user.full_name || 'Prince Mabandla').trim().split(' ');
+    const nameFirst = nameParts[0] || 'Prince';
+    const nameLast = nameParts.slice(1).join(' ') || 'Mabandla';
 
     const amountNum = parseFloat(String(amount).replace(/[^0-9.]/g, ''));
     if (isNaN(amountNum) || amountNum <= 0) {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
+    // EXACT field order as PayFast requires
     const paymentData: Record<string, string> = {
       merchant_id: merchantId,
       merchant_key: merchantKey,
@@ -60,14 +60,14 @@ Deno.serve(async (req) => {
       amount: amountNum.toFixed(2),
       item_name: `${grade} ${tier} Subscription`,
       item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
-      custom_str1: String(user.id),
-      custom_str2: grade,
-      custom_str3: tier,
       subscription_type: '1',
       billing_date: new Date().toISOString().split('T')[0],
       recurring_amount: amountNum.toFixed(2),
       frequency: '3',
       cycles: '0',
+      custom_str1: String(user.id),
+      custom_str2: grade,
+      custom_str3: tier,
     };
 
     const signatureString = buildSignatureString(paymentData, passphrase);
