@@ -37,22 +37,23 @@ Deno.serve(async (req) => {
       ? 'https://sandbox.payfast.co.za/eng/process'
       : 'https://www.payfast.co.za/eng/process';
 
-    const nameParts = (user.full_name || 'Prince Mabandla').trim().split(' ');
-    const nameFirst = nameParts[0] || 'Prince';
-    const nameLast = nameParts.slice(1).join(' ') || 'Mabandla';
+    const nameParts = (user.full_name || 'Student User').trim().split(' ');
+    const nameFirst = nameParts[0] || 'Student';
+    const nameLast = nameParts.slice(1).join(' ') || 'User';
 
     const amountNum = parseFloat(String(amount).replace(/[^0-9.]/g, ''));
     if (isNaN(amountNum) || amountNum <= 0) {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
-    // EXACT field order as PayFast requires
+    // Use princemath.co.za/api/payfast-webhook as notify_url
+    // This matches what PayFast support confirmed works
     const paymentData: Record<string, string> = {
       merchant_id: merchantId,
       merchant_key: merchantKey,
       return_url: `${appOrigin}/PaymentSuccess`,
       cancel_url: `${appOrigin}/Pricing`,
-      notify_url: 'https://api.base44.com/api/apps/69a62a55c5790865c002d8ea/functions/payfastWebhook',
+      notify_url: `${appOrigin}/api/payfast-webhook`,
       name_first: nameFirst,
       name_last: nameLast,
       email_address: user.email,
@@ -60,14 +61,14 @@ Deno.serve(async (req) => {
       amount: amountNum.toFixed(2),
       item_name: `${grade} ${tier} Subscription`,
       item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
+      custom_str1: String(user.id),
+      custom_str2: grade,
+      custom_str3: tier,
       subscription_type: '1',
       billing_date: new Date().toISOString().split('T')[0],
       recurring_amount: amountNum.toFixed(2),
       frequency: '3',
       cycles: '0',
-      custom_str1: String(user.id),
-      custom_str2: grade,
-      custom_str3: tier,
     };
 
     const signatureString = buildSignatureString(paymentData, passphrase);
