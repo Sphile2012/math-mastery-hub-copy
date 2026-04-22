@@ -1,4 +1,4 @@
-﻿import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import { createHash } from 'node:crypto';
 
 const PAYFAST_VALID_IPS = [
@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
       raw[k] = String(v);
     }
 
-    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso1974';
+    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
     const receivedSignature = raw['signature'] || '';
 
     const sigParams = new URLSearchParams();

@@ -1,4 +1,4 @@
-﻿import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import { createHash } from 'node:crypto';
 
 function buildSignatureString(data: Record<string, string>, passphrase: string): string {
@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
 
     const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
     const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
-    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso1974';
+    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
     const isSandbox = Deno.env.get('PAYFAST_SANDBOX') === 'true';
     const appOrigin = (Deno.env.get('APP_ORIGIN') || 'https://princemath.co.za').replace(/\/$/, '');
 
