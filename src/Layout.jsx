@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -45,7 +45,7 @@ export default function Layout({ children, currentPageName }) {
     }).catch(() => setUser(null));
   }, []);
 
-  const isAdmin = user?.email === ADMIN_EMAIL;
+  const isAdmin = user?.email === ADMIN_EMAIL || user?.role === 'admin';
   const hasAccess = checkAccess(user);
   const trialExpired = user && !hasAccess;
 
