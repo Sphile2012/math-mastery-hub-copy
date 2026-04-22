@@ -1,4 +1,4 @@
-﻿import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import { createHash } from 'node:crypto';
 
 type PayfastData = Record<string, string>;
@@ -50,11 +50,11 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
-    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
-    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
+    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '10000100';
+    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || '46f0cd694581a';
+    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'jt7NOE43FZPn';
     const appOrigin = 'https://princemath.co.za';
-    const paymentUrl = 'https://www.payfast.co.za/eng/process';
+    const paymentUrl = 'https://sandbox.payfast.co.za/eng/process';
 
     const nameParts = (user.full_name || 'Student User').trim().split(' ');
     const nameFirst = nameParts[0] || 'Student';
