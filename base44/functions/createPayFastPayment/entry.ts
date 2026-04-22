@@ -1,10 +1,9 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+﻿import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import { createHash } from 'node:crypto';
 
 type PayfastData = Record<string, string>;
 
 function generatePayfastSignature(data: PayfastData, passphrase?: string): string {
-  // 1. Remove empty values
   const filtered: PayfastData = {};
   Object.keys(data).forEach((key) => {
     const value = data[key];
@@ -13,25 +12,16 @@ function generatePayfastSignature(data: PayfastData, passphrase?: string): strin
     }
   });
 
-  // 2. Sort keys alphabetically
-  const sortedKeys = Object.keys(filtered).sort();
+  const queryString = Object.keys(filtered).map((key) => {
+    const value = encodeURIComponent(filtered[key].toString().trim()).replace(/%20/g, "+");
+    return `${key}=${value}`;
+  }).join("&");
 
-  // 3. Use URLSearchParams which correctly encodes spaces as + 
-  // and handles all special characters properly
-  const params = new URLSearchParams();
-  sortedKeys.forEach((key) => {
-    params.append(key, filtered[key].toString().trim());
-  });
+  const finalString = passphrase
+    ? `${queryString}&passphrase=${encodeURIComponent(passphrase.trim()).replace(/%20/g, "+")}`
+    : queryString;
 
-  // 4. Append passphrase if provided
-  if (passphrase) {
-    params.append('passphrase', passphrase.trim());
-  }
-
-  const finalString = params.toString();
   console.log('Signature string:', finalString);
-
-  // 5. Generate MD5 hash
   return createHash("md5").update(finalString).digest("hex");
 }
 
@@ -50,11 +40,14 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '10000100';
-    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || '46f0cd694581a';
-    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'jt7NOE43FZPn';
+    // LIVE credentials - DO NOT use sandbox
+    const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
+    const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
+    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
+
+    // LIVE URL - NOT sandbox
+    const paymentUrl = 'https://www.payfast.co.za/eng/process';
     const appOrigin = 'https://princemath.co.za';
-    const paymentUrl = 'https://sandbox.payfast.co.za/eng/process';
 
     const nameParts = (user.full_name || 'Student User').trim().split(' ');
     const nameFirst = nameParts[0] || 'Student';
@@ -65,27 +58,25 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
+    // Field order matches PayFast working example exactly
     const paymentData: PayfastData = {
-      amount: amountNum.toFixed(2),
-      billing_date: new Date().toISOString().split('T')[0],
+      merchant_id: merchantId,
+      merchant_key: merchantKey,
+      return_url: `${appOrigin}/PaymentSuccess`,
       cancel_url: `${appOrigin}/Pricing`,
-      cycles: '0',
+      notify_url: `${appOrigin}/api/payfast-webhook`,
+      name_first: nameFirst,
+      name_last: nameLast,
+      email_address: user.email,
+      m_payment_id: `${user.id}_${Date.now()}`,
+      amount: amountNum.toFixed(2),
+      item_name: `${grade} ${tier} Subscription`,
       custom_str1: String(user.id),
       custom_str2: grade,
       custom_str3: tier,
-      email_address: user.email,
-      frequency: '3',
-      item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
-      item_name: `${grade} ${tier} Subscription`,
-      m_payment_id: `${user.id}_${Date.now()}`,
-      merchant_id: merchantId,
-      merchant_key: merchantKey,
-      name_first: nameFirst,
-      name_last: nameLast,
-      notify_url: `${appOrigin}/api/payfast-webhook`,
-      recurring_amount: amountNum.toFixed(2),
-      return_url: `${appOrigin}/PaymentSuccess`,
       subscription_type: '1',
+      frequency: '3',
+      cycles: '3',
     };
 
     const signature = generatePayfastSignature(paymentData, passphrase);
