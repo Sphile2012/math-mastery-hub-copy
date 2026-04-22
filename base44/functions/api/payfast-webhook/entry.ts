@@ -10,13 +10,11 @@ const PAYFAST_VALID_IPS = [
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-
     const isSandbox = Deno.env.get('PAYFAST_SANDBOX') === 'true';
+
     if (!isSandbox) {
-      const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-                       req.headers.get('cf-connecting-ip') || '0.0.0.0';
+      const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '0.0.0.0';
       if (!PAYFAST_VALID_IPS.includes(clientIp)) {
-        console.warn(`Rejected ITN from invalid IP: ${clientIp}`);
         return new Response('Forbidden', { status: 403 });
       }
     }
@@ -27,7 +25,7 @@ Deno.serve(async (req) => {
       raw[k] = String(v);
     }
 
-    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || '';
+    const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso1974';
     const receivedSignature = raw['signature'] || '';
 
     const sigParams = new URLSearchParams();
