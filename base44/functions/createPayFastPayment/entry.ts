@@ -2,27 +2,57 @@
 import { createHash } from 'node:crypto';
 
 function generateSignature(data: Record<string, string>, passphrase: string): string {
-  // Step 1: Remove empty values
-  const filtered: Record<string, string> = {};
-  for (const [key, val] of Object.entries(data)) {
-    if (val !== '' && val !== null && val !== undefined) {
-      filtered[key] = val;
-    }
-  }
+  // Sort keys alphabetically
+  const sortedKeys = Object.keys(data).sort();
+  
+  // Build signature string - spaces become +, @ becomes %40
+  const parts = sortedKeys
+    .filter(key => data[key] !== '' && data[key] !== null && data[key] !== undefined)
+    .map(key => {
+      const val = String(data[key])
+        .replace(/%/g, '%25')  // must be first
+        .replace(/\+/g, '%2B')
+        .replace(/ /g, '+')
+        .replace(/!/g, '%21')
+        .replace(/"/g, '%22')
+        .replace(/#/g, '%23')
+        .replace(/\$/g, '%24')
+        .replace(/&/g, '%26')
+        .replace(/'/g, '%27')
+        .replace(/\(/g, '%28')
+        .replace(/\)/g, '%29')
+        .replace(/\*/g, '%2A')
+        .replace(/,/g, '%2C')
+        .replace(/\//g, '%2F')
+        .replace(/:/g, '%3A')
+        .replace(/;/g, '%3B')
+        .replace(/</g, '%3C')
+        .replace(/=/g, '%3D')
+        .replace(/>/g, '%3E')
+        .replace(/\?/g, '%3F')
+        .replace(/@/g, '%40')
+        .replace(/\[/g, '%5B')
+        .replace(/\\/g, '%5C')
+        .replace(/\]/g, '%5D')
+        .replace(/\^/g, '%5E')
+        .replace(/`/g, '%60')
+        .replace(/\{/g, '%7B')
+        .replace(/\|/g, '%7C')
+        .replace(/\}/g, '%7D')
+        .replace(/~/g, '%7E');
+      return `${key}=${val}`;
+    });
 
-  // Step 2: Sort keys alphabetically
-  const sorted = Object.keys(filtered).sort();
-
-  // Step 3: Build signature string with URL encoding
-  const parts = sorted.map(key => `${key}=${encodeURIComponent(filtered[key]).replace(/%20/g, '+')}`);
   let sigString = parts.join('&');
-
-  // Step 4: Append passphrase if set
+  
   if (passphrase) {
-    sigString += `&passphrase=${encodeURIComponent(passphrase).replace(/%20/g, '+')}`;
+    const encodedPassphrase = passphrase
+      .replace(/ /g, '+')
+      .replace(/\./g, '.');
+    sigString += `&passphrase=${encodedPassphrase}`;
   }
 
-  // Step 5: MD5 hash
+  console.log('Signature string:', sigString);
   return createHash('md5').update(sigString).digest('hex');
 }
 
@@ -60,15 +90,15 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
-    // All payment fields
+    // Fields in alphabetical order (as PayFast requires)
     const paymentData: Record<string, string> = {
       amount: amountNum.toFixed(2),
       billing_date: new Date().toISOString().split('T')[0],
       cancel_url: `${appOrigin}/Pricing`,
+      cycles: '0',
       custom_str1: String(user.id),
       custom_str2: grade,
       custom_str3: tier,
-      cycles: '0',
       email_address: user.email,
       frequency: '3',
       item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
