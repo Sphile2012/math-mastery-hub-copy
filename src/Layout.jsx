@@ -45,7 +45,7 @@ export default function Layout({ children, currentPageName }) {
     }).catch(() => setUser(null));
   }, []);
 
-  const isAdmin = user?.role === 'admin' || user?.email === ADMIN_EMAIL;
+  const isAdmin = user?.email === ADMIN_EMAIL;
   const hasAccess = checkAccess(user);
   const trialExpired = user && !hasAccess;
 

@@ -51,50 +51,44 @@ export default function Home() {
   }, {});
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen" style={{background:'#080d1a'}}>
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700" />
-        <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }} />
+      <section className="relative overflow-hidden" style={{background:'linear-gradient(135deg,#0f0a2e 0%,#1a0a3e 40%,#0a1628 100%)'}}>
+        <div className="absolute inset-0" style={{backgroundImage:`radial-gradient(ellipse at 30% 50%,rgba(124,58,237,0.3) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(37,99,235,0.2) 0%,transparent 60%)`}} />
+        <div className="absolute inset-0 opacity-5" style={{backgroundImage:`url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`}} />
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+          <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.6}} className="text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8" style={{background:'rgba(124,58,237,0.15)',border:'1px solid rgba(124,58,237,0.3)',color:'#c4b5fd'}}>
+              <Sparkles className="w-4 h-4" style={{color:'#22d3ee'}} />
               Grade 10, 11 & 12 Mathematics
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight" style={{fontFamily:"'Space Grotesk',sans-serif",letterSpacing:'-0.03em'}}>
               Master Mathematics
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-300">
+              <span style={{background:'linear-gradient(135deg,#f59e0b,#ef4444,#ec4899)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
                 One Lesson at a Time
               </span>
             </h1>
             
-            <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8">
-              Expertly crafted video lessons by <span className="text-amber-300 font-semibold">Prince Mabandla</span> for Grade 10, 11 & 12 Mathematics.
-              Learn at your own pace with interactive discussions.
+            <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10" style={{color:'rgba(255,255,255,0.65)',lineHeight:'1.7'}}>
+              Expertly crafted video lessons by{' '}
+              <span style={{color:'#22d3ee',fontWeight:'600'}}>Prince Mabandla</span>{' '}
+              for Grade 10, 11 & 12 Mathematics. Learn at your own pace.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               {user ? (
                 <>
                   <Link to={createPageUrl('Categories')}>
-                    <Button size="lg" className="bg-white text-violet-700 hover:bg-white/90 px-8 h-12 text-base font-semibold">
+                    <Button size="lg" className="px-8 h-12 text-base font-semibold rounded-2xl border-0" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb)',boxShadow:'0 8px 30px rgba(124,58,237,0.4)'}}>
                       <Play className="w-5 h-5 mr-2" fill="currentColor" />
                       Browse Lessons
                     </Button>
                   </Link>
                   <Link to={createPageUrl('Pricing')}>
-                    <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 px-8 h-12 text-base">
+                    <Button size="lg" variant="outline" className="px-8 h-12 text-base rounded-2xl" style={{borderColor:'rgba(255,255,255,0.2)',color:'white',background:'rgba(255,255,255,0.05)'}}>
                       View Pricing
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -103,52 +97,40 @@ export default function Home() {
               ) : (
                 <>
                   <Link to={createPageUrl('Register')}>
-                    <Button
-                      size="lg"
-                      className="bg-white text-violet-700 hover:bg-white/90 px-8 h-12 text-base font-semibold"
-                    >
+                    <Button size="lg" className="px-8 h-12 text-base font-semibold rounded-2xl border-0" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb)',boxShadow:'0 8px 30px rgba(124,58,237,0.4)'}}>
                       Start Free 3-Day Trial
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </Link>
-                  <Button
-                    size="lg"
-                    onClick={() => base44.auth.redirectToLogin(window.location.href)}
-                    variant="outline"
-                    className="border-white/30 text-white hover:bg-white/10 px-8 h-12 text-base"
-                  >
+                  <Button size="lg" onClick={() => base44.auth.redirectToLogin(window.location.href)} variant="outline" className="px-8 h-12 text-base rounded-2xl" style={{borderColor:'rgba(255,255,255,0.2)',color:'white',background:'rgba(255,255,255,0.05)'}}>
                     Sign In
                   </Button>
                 </>
               )}
             </div>
             
-            <div className="mt-6">
-              <Link 
-                to={createPageUrl('DownloadApp')}
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm"
-              >
-                <Download className="w-4 h-4" />
-                Download Android App (APK)
+            <div className="mt-8 flex items-center justify-center gap-4 flex-wrap">
+              <Link to={createPageUrl('DownloadApp')} className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm transition-all" style={{background:'rgba(34,211,238,0.1)',border:'1px solid rgba(34,211,238,0.3)',color:'#22d3ee'}}>
+                <span>📱</span>
+                Add to Home Screen
               </Link>
+              <span className="inline-flex items-center gap-2 text-sm" style={{color:'rgba(255,255,255,0.35)'}}>
+                <span>🚀</span>
+                Android App — Coming Soon
+              </span>
             </div>
           </motion.div>
           
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-16 grid grid-cols-3 gap-4 max-w-lg mx-auto"
-          >
+          <motion.div initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:0.6,delay:0.3}} className="mt-16 grid grid-cols-3 gap-4 max-w-lg mx-auto">
             {[
-              { icon: BookOpen, label: 'Video Lessons', value: videos.length },
-              { icon: GraduationCap, label: 'Grades', value: grades.length },
-              { icon: Play, label: 'Hours of Content', value: '50+' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center text-white">
-                <stat.icon className="w-6 h-6 mx-auto mb-2 opacity-80" />
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <div className="text-xs text-white/60">{stat.label}</div>
+              {icon:BookOpen,label:'Video Lessons',value:videos.length||'50+'},
+              {icon:GraduationCap,label:'Grades',value:3},
+              {icon:Play,label:'Hours of Content',value:'50+'},
+            ].map((stat,i) => (
+              <div key={i} className="text-center p-4 rounded-2xl" style={{background:'rgba(255,255,255,0.05)',border:'1px solid rgba(255,255,255,0.08)'}}>
+                <stat.icon className="w-5 h-5 mx-auto mb-2" style={{color:'#a78bfa'}} />
+                <div className="text-2xl font-bold text-white" style={{fontFamily:"'Space Grotesk',sans-serif"}}>{stat.value}</div>
+                <div className="text-xs mt-0.5" style={{color:'rgba(255,255,255,0.4)'}}>{stat.label}</div>
               </div>
             ))}
           </motion.div>
@@ -159,83 +141,60 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-slate-800">Choose Your Grade</h2>
-            <p className="text-slate-500 mt-1">Select your grade to browse Mathematics lessons</p>
+            <h2 className="text-2xl font-bold text-white" style={{fontFamily:"'Space Grotesk',sans-serif"}}>Choose Your Grade</h2>
+            <p className="mt-1" style={{color:'rgba(255,255,255,0.4)'}}>Select your grade to browse Mathematics lessons</p>
           </div>
-          <Link to={createPageUrl('Categories')} className="text-violet-600 hover:text-violet-700 font-medium text-sm flex items-center gap-1">
+          <Link to={createPageUrl('Categories')} className="text-sm flex items-center gap-1 font-medium" style={{color:'#a78bfa'}}>
             View all <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {grades.map((grade, index) => (
-            <GradeCard
-              key={grade}
-              grade={grade}
-              videoCount={gradeVideoCounts[grade]}
-              index={index}
-            />
+          {grades.map((grade,index) => (
+            <GradeCard key={grade} grade={grade} videoCount={gradeVideoCounts[grade]} index={index} />
           ))}
         </div>
       </section>
 
-      {/* Featured Videos Section */}
+      {/* Featured Videos */}
       {featuredVideos.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/50">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl font-bold text-slate-800">Latest Lessons</h2>
-              <p className="text-slate-500 mt-1">Recently uploaded video lessons</p>
+              <h2 className="text-2xl font-bold text-white" style={{fontFamily:"'Space Grotesk',sans-serif"}}>Latest Lessons</h2>
+              <p className="mt-1" style={{color:'rgba(255,255,255,0.4)'}}>Recently uploaded video lessons</p>
             </div>
-            <Link to={createPageUrl('Categories')} className="text-violet-600 hover:text-violet-700 font-medium text-sm flex items-center gap-1">
-              See all videos <ArrowRight className="w-4 h-4" />
+            <Link to={createPageUrl('Categories')} className="text-sm flex items-center gap-1 font-medium" style={{color:'#a78bfa'}}>
+              See all <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredVideos.map((video) => (
-              <VideoCard
-                key={video.id}
-                video={video}
-                isFavorited={favoriteVideoIds.includes(video.id)}
-                onToggleFavorite={(id) => user && toggleFavoriteMutation.mutate(id)}
-                showFavorite={!!user}
-              />
+              <VideoCard key={video.id} video={video} isFavorited={favoriteVideoIds.includes(video.id)} onToggleFavorite={(id) => user && toggleFavoriteMutation.mutate(id)} showFavorite={!!user} />
             ))}
           </div>
         </section>
       )}
 
-      {/* CTA Section */}
+      {/* CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 md:p-12">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-violet-500/20 to-purple-500/20 rounded-full blur-3xl" />
-          
+        <div className="relative overflow-hidden rounded-3xl p-8 md:p-12" style={{background:'linear-gradient(135deg,rgba(124,58,237,0.3),rgba(37,99,235,0.3))',border:'1px solid rgba(124,58,237,0.3)'}}>
+          <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl" style={{background:'rgba(124,58,237,0.2)'}} />
           <div className="relative flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-3" style={{fontFamily:"'Space Grotesk',sans-serif"}}>
                 Ready to Excel in Mathematics?
               </h3>
-              <p className="text-slate-300 text-lg">
-                Join our learning community and get access to all video lessons.
-              </p>
+              <p style={{color:'rgba(255,255,255,0.6)'}}>Join our learning community and get access to all video lessons.</p>
             </div>
-            
             {user ? (
               <Link to={createPageUrl('Pricing')}>
-                <Button size="lg" className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 px-8 h-12 text-base font-semibold whitespace-nowrap">
-                  Subscribe Now
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                <Button size="lg" className="px-8 h-12 text-base font-semibold rounded-2xl border-0 whitespace-nowrap" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb)',boxShadow:'0 8px 30px rgba(124,58,237,0.4)'}}>
+                  Subscribe Now <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
             ) : (
-              <Button
-                size="lg"
-                onClick={() => base44.auth.redirectToLogin(window.location.href)}
-                className="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 px-8 h-12 text-base font-semibold whitespace-nowrap"
-              >
-                Register / Sign In
-                <ArrowRight className="w-5 h-5 ml-2" />
+              <Button size="lg" onClick={() => base44.auth.redirectToLogin(window.location.href)} className="px-8 h-12 text-base font-semibold rounded-2xl border-0 whitespace-nowrap" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb)',boxShadow:'0 8px 30px rgba(124,58,237,0.4)'}}>
+                Register / Sign In <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             )}
           </div>
