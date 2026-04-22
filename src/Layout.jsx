@@ -66,15 +66,18 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-3 group">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb)',boxShadow:'0 4px 15px rgba(124,58,237,0.4)'}}>
-                <GraduationCap className="w-5 h-5 text-white" />
+              <div className="relative">
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center" style={{background:'linear-gradient(135deg,#7c3aed,#2563eb,#06b6d4)',boxShadow:'0 4px 20px rgba(124,58,237,0.5)'}}>
+                  <GraduationCap className="w-5 h-5 text-white" />
+                </div>
+                <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full" style={{background:'#22d3ee',boxShadow:'0 0 8px #22d3ee'}} />
               </div>
               <div className="hidden sm:block">
-                <div className="font-bold text-lg leading-none" style={{fontFamily:"'Space Grotesk',sans-serif"}}>
-                  <span className="text-white">Prince</span>
-                  <span className="gradient-text">Math</span>
+                <div className="leading-none" style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'18px',fontWeight:'800',letterSpacing:'-0.03em'}}>
+                  <span style={{color:'#e2e8f0'}}>Prince</span>
+                  <span style={{background:'linear-gradient(135deg,#a78bfa,#60a5fa,#22d3ee)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}> Math</span>
                 </div>
-                <div className="text-xs text-slate-500 leading-none mt-0.5 tracking-widest uppercase">Academy</div>
+                <div style={{fontSize:'9px',color:'#475569',letterSpacing:'0.2em',textTransform:'uppercase',marginTop:'2px'}}>Academy · Grade 10–12</div>
               </div>
             </Link>
 
@@ -228,10 +231,10 @@ export default function Layout({ children, currentPageName }) {
                 <GraduationCap className="w-5 h-5 text-white" />
               </div>
               <div>
-                <div className="font-bold text-white" style={{fontFamily:"'Space Grotesk',sans-serif"}}>
-                  Prince<span className="gradient-text">Math</span> Academy
+                <div className="font-bold text-white" style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'16px',fontWeight:'800',letterSpacing:'-0.02em'}}>
+                  Prince<span style={{background:'linear-gradient(135deg,#a78bfa,#60a5fa,#22d3ee)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}> Math</span> Academy
                 </div>
-                <p className="text-xs text-slate-500">Grade 10-12 Mathematics</p>
+                <p className="text-xs text-slate-500">Grade 10-12 Mathematics by Prince Mabandla</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
