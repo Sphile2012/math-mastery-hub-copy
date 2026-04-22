@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 type PayfastData = Record<string, string>;
 
 function generatePayfastSignature(data: PayfastData, passphrase?: string): string {
-  // 1. Remove empty values
   const filtered: PayfastData = {};
   Object.keys(data).forEach((key) => {
     const value = data[key];
@@ -13,22 +12,17 @@ function generatePayfastSignature(data: PayfastData, passphrase?: string): strin
     }
   });
 
-  // 2. Sort keys alphabetically
   const sortedKeys = Object.keys(filtered).sort();
 
-  // 3. Build query string
-  // First encodeURIComponent, then replace %20 with + (PayFast requires + for spaces)
   const queryString = sortedKeys.map((key) => {
     const value = encodeURIComponent(filtered[key].toString().trim()).replace(/%20/g, "+");
     return `${key}=${value}`;
   }).join("&");
 
-  // 4. Append passphrase if provided
   const finalString = passphrase
     ? `${queryString}&passphrase=${encodeURIComponent(passphrase.trim()).replace(/%20/g, "+")}`
     : queryString;
 
-  // 5. Generate MD5 hash
   return createHash("md5").update(finalString).digest("hex");
 }
 
@@ -47,15 +41,14 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    // LIVE credentials from PayFast dashboard
     const merchantId = Deno.env.get('PAYFAST_MERCHANT_ID') || '33954157';
     const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
     const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
-    const isSandbox = Deno.env.get('PAYFAST_SANDBOX') === 'true';
     const appOrigin = 'https://princemath.co.za';
 
-    const paymentUrl = isSandbox
-      ? 'https://sandbox.payfast.co.za/eng/process'
-      : 'https://www.payfast.co.za/eng/process';
+    // LIVE URL - must match LIVE credentials
+    const paymentUrl = 'https://www.payfast.co.za/eng/process';
 
     const nameParts = (user.full_name || 'Student User').trim().split(' ');
     const nameFirst = nameParts[0] || 'Student';
@@ -90,6 +83,9 @@ Deno.serve(async (req) => {
     };
 
     const signature = generatePayfastSignature(paymentData, passphrase);
+
+    console.log('Payment data:', JSON.stringify(paymentData));
+    console.log('Signature:', signature);
 
     return Response.json({
       paymentUrl,
