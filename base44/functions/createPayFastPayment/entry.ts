@@ -1,15 +1,29 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+﻿import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import { createHash } from 'node:crypto';
 
-function buildSignatureString(data: Record<string, string>, passphrase: string): string {
-  const params = new URLSearchParams();
+function generateSignature(data: Record<string, string>, passphrase: string): string {
+  // Step 1: Remove empty values
+  const filtered: Record<string, string> = {};
   for (const [key, val] of Object.entries(data)) {
-    params.append(key, val);
+    if (val !== '' && val !== null && val !== undefined) {
+      filtered[key] = val;
+    }
   }
+
+  // Step 2: Sort keys alphabetically
+  const sorted = Object.keys(filtered).sort();
+
+  // Step 3: Build signature string with URL encoding
+  const parts = sorted.map(key => `${key}=${encodeURIComponent(filtered[key]).replace(/%20/g, '+')}`);
+  let sigString = parts.join('&');
+
+  // Step 4: Append passphrase if set
   if (passphrase) {
-    params.append('passphrase', passphrase);
+    sigString += `&passphrase=${encodeURIComponent(passphrase).replace(/%20/g, '+')}`;
   }
-  return params.toString();
+
+  // Step 5: MD5 hash
+  return createHash('md5').update(sigString).digest('hex');
 }
 
 Deno.serve(async (req) => {
@@ -31,7 +45,7 @@ Deno.serve(async (req) => {
     const merchantKey = Deno.env.get('PAYFAST_MERCHANT_KEY') || 'f5dfdtf71uqh2';
     const passphrase = Deno.env.get('PAYFAST_PASSPHRASE') || 'Lusindiso.1974';
     const isSandbox = Deno.env.get('PAYFAST_SANDBOX') === 'true';
-    const appOrigin = (Deno.env.get('APP_ORIGIN') || 'https://princemath.co.za').replace(/\/$/, '');
+    const appOrigin = 'https://princemath.co.za';
 
     const paymentUrl = isSandbox
       ? 'https://sandbox.payfast.co.za/eng/process'
@@ -46,31 +60,31 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Invalid amount' }, { status: 400 });
     }
 
+    // All payment fields
     const paymentData: Record<string, string> = {
-      merchant_id: merchantId,
-      merchant_key: merchantKey,
-      return_url: `${appOrigin}/PaymentSuccess`,
-      cancel_url: `${appOrigin}/Pricing`,
-      notify_url: `${appOrigin}/api/payfast-webhook`,
-      name_first: nameFirst,
-      name_last: nameLast,
-      email_address: user.email,
-      m_payment_id: `${user.id}_${Date.now()}`,
       amount: amountNum.toFixed(2),
-      item_name: `${grade} ${tier} Subscription`,
-      item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
+      billing_date: new Date().toISOString().split('T')[0],
+      cancel_url: `${appOrigin}/Pricing`,
       custom_str1: String(user.id),
       custom_str2: grade,
       custom_str3: tier,
-      subscription_type: '1',
-      billing_date: new Date().toISOString().split('T')[0],
-      recurring_amount: amountNum.toFixed(2),
-      frequency: '3',
       cycles: '0',
+      email_address: user.email,
+      frequency: '3',
+      item_description: `Monthly subscription for ${grade} Mathematics - ${tier} Plan`,
+      item_name: `${grade} ${tier} Subscription`,
+      m_payment_id: `${user.id}_${Date.now()}`,
+      merchant_id: merchantId,
+      merchant_key: merchantKey,
+      name_first: nameFirst,
+      name_last: nameLast,
+      notify_url: `${appOrigin}/api/payfast-webhook`,
+      recurring_amount: amountNum.toFixed(2),
+      return_url: `${appOrigin}/PaymentSuccess`,
+      subscription_type: '1',
     };
 
-    const signatureString = buildSignatureString(paymentData, passphrase);
-    const signature = createHash('md5').update(signatureString).digest('hex');
+    const signature = generateSignature(paymentData, passphrase);
 
     return Response.json({
       paymentUrl,
