@@ -16,15 +16,16 @@ function generatePayfastSignature(data: PayfastData, passphrase?: string): strin
   // 2. Sort keys alphabetically
   const sortedKeys = Object.keys(filtered).sort();
 
-  // 3. Build query string - spaces must be +
+  // 3. Build query string
+  // First encodeURIComponent, then replace %20 with + (PayFast requires + for spaces)
   const queryString = sortedKeys.map((key) => {
-    const value = filtered[key].toString().trim().replace(/ /g, "+");
-    return `${key}=${encodeURIComponent(value)}`;
+    const value = encodeURIComponent(filtered[key].toString().trim()).replace(/%20/g, "+");
+    return `${key}=${value}`;
   }).join("&");
 
   // 4. Append passphrase if provided
   const finalString = passphrase
-    ? `${queryString}&passphrase=${encodeURIComponent(passphrase.trim())}`
+    ? `${queryString}&passphrase=${encodeURIComponent(passphrase.trim()).replace(/%20/g, "+")}`
     : queryString;
 
   // 5. Generate MD5 hash
