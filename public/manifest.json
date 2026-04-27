@@ -1,28 +1,45 @@
 {
   "name": "MathTutor by Prince Mabandla",
   "short_name": "MathTutor",
-  "description": "Grade 10-12 Mathematics video lessons by Prince Mabandla",
+  "description": "Grade 10-12 Mathematics video lessons by Prince Mabandla. Learn Algebra, Calculus, Trigonometry and more.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#7c3aed",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#080d1a",
   "theme_color": "#7c3aed",
-  "orientation": "portrait-primary",
+  "orientation": "any",
+  "lang": "en",
+  "categories": ["education"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "categories": ["education"],
-  "lang": "en",
-  "screenshots": [
+      "purpose": "any"
+    },
     {
       "src": "/icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml"
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Lessons",
+      "short_name": "Lessons",
+      "description": "Browse all Mathematics video lessons",
+      "url": "/Categories",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Student Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your learning progress",
+      "url": "/StudentDashboard",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
     }
   ]
 }

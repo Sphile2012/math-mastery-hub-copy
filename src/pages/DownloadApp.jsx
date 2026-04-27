@@ -78,14 +78,10 @@ export default function DownloadApp() {
   }, []);
 
   const handleDownloadApk = async () => {
-    // Try APK URL from function first
-    if (apkInfo?.downloadUrl) {
-      window.open(apkInfo.downloadUrl, '_blank');
-      return;
-    }
-    // Fallback: direct download from GitHub releases or known URL
-    const fallbackUrl = 'https://github.com/Sphile2012/math-mastery-hub-copy/releases/latest/download/MathTutor.apk';
-    window.open(fallbackUrl, '_blank');
+    // APK coming soon - show PWA install instructions instead
+    setSelected('android');
+    document.getElementById('platform-tabs')?.scrollIntoView({ behavior: 'smooth' });
+    toast.info('Android APK coming soon! For now, add the app to your home screen using the guide below.');
   };
 
   return (
@@ -113,10 +109,10 @@ export default function DownloadApp() {
               <Button
                 size="lg"
                 onClick={handleDownloadApk}
-                className="bg-green-500 hover:bg-green-600 text-white font-semibold px-8 h-12"
+                className="bg-white/20 hover:bg-white/30 text-white font-semibold px-8 h-12 border border-white/30"
               >
-                <Download className="w-5 h-5 mr-2" />
-                Download Android APK
+                <span className="mr-2">🚀</span>
+                Android APK — Coming Soon
               </Button>
               <Button
                 size="lg"
@@ -159,22 +155,18 @@ export default function DownloadApp() {
       <div className="max-w-3xl mx-auto px-4 py-6 md:py-8">
         <motion.div key={selected} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
           
-          {/* APK Download CTA for Android */}
+          {/* APK Coming Soon for Android */}
           {selected === 'android' && (
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-5 mb-5 flex flex-col sm:flex-row items-center gap-4 text-white">
+            <div className="rounded-2xl p-5 mb-5 flex flex-col sm:flex-row items-center gap-4 text-white" style={{background:'linear-gradient(135deg,rgba(124,58,237,0.3),rgba(37,99,235,0.3))',border:'1px solid rgba(124,58,237,0.4)'}}>
               <div className="flex-1">
-                <h3 className="font-bold text-lg">MathTutor Android App</h3>
-                <p className="text-white/80 text-sm mt-1">
-                  {apkInfo?.available ? `Version ${apkInfo.version} · ${apkInfo.size}` : 'Direct APK download'}
+                <h3 className="font-bold text-lg">🚀 Android App — Coming Soon!</h3>
+                <p className="text-white/70 text-sm mt-1">
+                  The APK is being built. For now, add the website to your home screen for a full app experience.
                 </p>
               </div>
-              <Button
-                onClick={handleDownloadApk}
-                className="bg-white text-green-700 hover:bg-white/90 font-bold px-6 flex-shrink-0"
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Download APK
-              </Button>
+              <div className="flex-shrink-0 px-4 py-2 rounded-xl text-sm font-semibold" style={{background:'rgba(255,255,255,0.15)',border:'1px solid rgba(255,255,255,0.2)'}}>
+                Coming Soon
+              </div>
             </div>
           )}
 

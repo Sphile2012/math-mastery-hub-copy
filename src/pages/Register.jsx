@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GraduationCap, ArrowRight, User, Mail, Phone, Building2, Shield, ChevronDown } from 'lucide-react';
+import { GraduationCap, ArrowRight, Building2, Shield, ChevronDown, AtSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,6 +21,7 @@ const banks = ['FNB', 'Standard Bank', 'ABSA', 'Nedbank', 'Capitec', 'African Ba
 export default function Register() {
   const [formData, setFormData] = useState({
     full_name: '',
+    username: '',
     email: '',
     phone_number: '',
     grade: '',
@@ -42,7 +43,18 @@ export default function Register() {
     setError('');
 
     if (!formData.full_name || !formData.email || !formData.grade) {
-      setError('Please fill in all required fields.');
+      setError('Please fill in all required fields (Full Name, Email, Grade).');
+      return;
+    }
+
+    if (!formData.username || formData.username.length < 3) {
+      setError('Username must be at least 3 characters.');
+      return;
+    }
+
+    // Only allow alphanumeric and underscores in username
+    if (!/^[a-zA-Z0-9_]+$/.test(formData.username)) {
+      setError('Username can only contain letters, numbers and underscores.');
       return;
     }
 
@@ -113,23 +125,43 @@ export default function Register() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Full Name */}
             <div>
-              <Label htmlFor="full_name" className="text-sm font-medium">
-                Full Name
+              <Label htmlFor="full_name" className="text-sm font-medium text-slate-700">
+                Full Name <span className="text-red-500">*</span>
               </Label>
               <Input
                 id="full_name"
                 placeholder="e.g. Thabo Nkosi"
                 value={formData.full_name}
                 onChange={set('full_name')}
-                className="pl-9"
+                className="mt-1.5"
                 required
               />
             </div>
 
+            {/* Username */}
+            <div>
+              <Label htmlFor="username" className="text-sm font-medium text-slate-700">
+                Username <span className="text-red-500">*</span>
+              </Label>
+              <div className="relative mt-1.5">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">@</span>
+                <Input
+                  id="username"
+                  placeholder="thabo_nkosi"
+                  value={formData.username}
+                  onChange={(e) => setFormData(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '') }))}
+                  className="pl-7"
+                  required
+                  minLength={3}
+                />
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Letters, numbers and underscores only</p>
+            </div>
+
             {/* Email */}
             <div>
-              <Label htmlFor="email" className="text-sm font-medium">
-                Email Address
+              <Label htmlFor="email" className="text-sm font-medium text-slate-700">
+                Email Address <span className="text-red-500">*</span>
               </Label>
               <Input
                 id="email"
@@ -137,14 +169,14 @@ export default function Register() {
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={set('email')}
-                className="pl-9"
+                className="mt-1.5"
                 required
               />
             </div>
 
             {/* Phone */}
             <div>
-              <Label htmlFor="phone" className="text-sm font-medium">
+              <Label htmlFor="phone" className="text-sm font-medium text-slate-700">
                 Phone Number
               </Label>
               <Input
@@ -153,25 +185,25 @@ export default function Register() {
                 placeholder="e.g. 0812345678"
                 value={formData.phone_number}
                 onChange={set('phone_number')}
-                className="pl-9"
+                className="mt-1.5"
               />
             </div>
 
             {/* Grade */}
             <div>
-              <Label className="text-sm font-medium">
-                Grade Level
+              <Label className="text-sm font-medium text-slate-700">
+                Grade Level <span className="text-red-500">*</span>
               </Label>
-              <SelectTrigger className="mt-1.5">
-                <SelectValue placeholder="Select Grade" />
-              </SelectTrigger>
-              <SelectContent>
-                {grades.map(g => (
-                  <SelectItem key={g} value={g}>
-                    {g}
-                  </SelectItem>
-                ))}
-              </SelectContent>
+              <Select value={formData.grade} onValueChange={setSelect('grade')}>
+                <SelectTrigger className="mt-1.5">
+                  <SelectValue placeholder="Select your grade" />
+                </SelectTrigger>
+                <SelectContent>
+                  {grades.map(g => (
+                    <SelectItem key={g} value={g}>{g}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             {/* Banking Details Toggle */}
@@ -204,16 +236,16 @@ export default function Register() {
 
                       <div>
                         <Label className="text-sm font-medium">Bank Name</Label>
-                        <SelectTrigger className="mt-1.5">
-                          <SelectValue placeholder="Select Bank" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {banks.map(b => (
-                            <SelectItem key={b} value={b}>
-                              {b}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
+                        <Select value={formData.bank_name} onValueChange={setSelect('bank_name')}>
+                          <SelectTrigger className="mt-1.5">
+                            <SelectValue placeholder="Select Bank" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {banks.map(b => (
+                              <SelectItem key={b} value={b}>{b}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
 
                       <div>
@@ -222,7 +254,7 @@ export default function Register() {
                           value={formData.account_holder}
                           onChange={set('account_holder')}
                           placeholder="Full name as per bank account"
-                          className="pl-9"
+                          className="mt-1.5"
                         />
                       </div>
 
@@ -233,18 +265,20 @@ export default function Register() {
                             value={formData.account_number}
                             onChange={set('account_number')}
                             placeholder="Account number"
-                            className="pl-9"
+                            className="mt-1.5"
                           />
                         </div>
                         <div>
                           <Label className="text-sm font-medium">Account Type</Label>
-                          <SelectTrigger className="mt-1.5">
-                            <SelectValue placeholder="Type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="Cheque">Cheque</SelectItem>
-                            <SelectItem value="Savings">Savings</SelectItem>
-                          </SelectContent>
+                          <Select value={formData.account_type} onValueChange={setSelect('account_type')}>
+                            <SelectTrigger className="mt-1.5">
+                              <SelectValue placeholder="Type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Cheque">Cheque</SelectItem>
+                              <SelectItem value="Savings">Savings</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </div>
@@ -257,9 +291,10 @@ export default function Register() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full mt-6"
+              className="w-full mt-2 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 h-11 font-semibold"
             >
-              {loading ? 'Submitting...' : 'Register'}
+              {loading ? 'Redirecting...' : 'Create Account & Start Free Trial'}
+              <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </form>
 
